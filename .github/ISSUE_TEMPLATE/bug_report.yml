@@ -1,0 +1,21 @@
+name: Bug Report
+description: Report a defect in FLAW Core, Web, Workflow Studio, or Desktop
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and expected outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FLAW version & environment (OS, DB dialect)

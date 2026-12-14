@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Narrow audited desktop capability policy for FLAW (no arbitrary shell execution).",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "notification:default",
+    "updater:default"
+  ]
+}

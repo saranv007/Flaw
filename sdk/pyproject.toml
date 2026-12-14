@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flaw-sdk"
+version = "0.1.0"
+description = "FLAW Developer SDK for community Tool Bridge adapters and Workflow Studio nodes"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["flaw_sdk*"]

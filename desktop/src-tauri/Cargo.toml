@@ -1,0 +1,23 @@
+[package]
+name = "flaw-desktop"
+version = "0.1.0"
+description = "FLAW Native Desktop Client — Autonomous Security Research & Bug Bounty Intelligence Platform"
+authors = ["FLAW Contributors"]
+license = "Apache-2.0"
+edition = "2021"
+
+[lib]
+name = "flaw_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0", features = [] }
+tauri-plugin-notification = "2.0"
+tauri-plugin-updater = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+dirs = "5.0"

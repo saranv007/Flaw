@@ -1,0 +1,25 @@
+name: Integration Adapter Proposal
+description: Propose a new Tool Bridge adapter or Workflow Studio node
+labels: ["adapter", "sdk"]
+body:
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool or service name
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Permission classification
+      options:
+        - passive
+        - active
+        - analysis
+        - integration
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Scope Guardian requirements & health check command

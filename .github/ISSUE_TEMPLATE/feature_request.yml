@@ -1,0 +1,16 @@
+name: Feature Request
+description: Propose a capability for FLAW
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature description & security research use case
+    validations:
+      required: true
+  - type: textarea
+    id: scope_safety
+    attributes:
+      label: Scope Guardian & authorization implications
+    validations:
+      required: true

@@ -1,0 +1,31 @@
+name: Release FLAW
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify backend & build frontend
+        run: |
+          pip install -e "./backend[dev]"
+          pytest -v backend/tests
+          cd frontend && npm ci && npm run build
+      - name: Create release archive
+        run: tar -czf flaw-${{ github.ref_name }}.tar.gz backend frontend sdk docs LICENSE README.md docker-compose.yml
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: flaw-${{ github.ref_name }}.tar.gz
